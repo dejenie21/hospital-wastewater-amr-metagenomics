@@ -1,0 +1,43 @@
+# Results and logs
+results/
+logs/*
+!logs/.gitkeep
+
+# Sequencing data
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.bai
+*.sam
+
+# Assemblies
+*.contigs.fa
+*.contigs.fa.gz
+
+# Reports (regenerated from data)
+*.html
+*.zip
+
+# Reference databases
+*.bt2
+*.bt2l
+hostile_index/
+kraken2_db/
+megares/
+amrfinderplus_db/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# Machine-specific samplesheet (contains absolute paths to raw data)
+config/samplesheet.tsv
+
+# OS / editors
+.DS_Store
+*.swp
+.vscode/

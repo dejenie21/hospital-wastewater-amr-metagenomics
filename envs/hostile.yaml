@@ -1,0 +1,7 @@
+name: hostile
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies: []
+prefix: /home/ephi-4/miniforge3/envs/hostile
