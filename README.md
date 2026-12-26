@@ -16,8 +16,8 @@
 This repository contains the complete, reproducible bioinformatics workflow for a shotgun metagenomic study of hospital wastewater from three hospitals in Addis Ababa, Ethiopia:
 
 - **TASH** — Tikur Anbessa Specialized Hospital
-- **Menelik II Hospital**
-- **TBGH** — Torhayloch General Hospital (or your expansion)
+- **Menelik II Hospital** — Menelik II Specialized Hospital
+- **TBGH** — Torhayloch General Hospital 
 
 **Samples:** 71 metagenomes deposited to SRA under BioProject PRJNA1516873 and analyzed here, paired-end Illumina NovaSeq (2 × 75 bp).
 
