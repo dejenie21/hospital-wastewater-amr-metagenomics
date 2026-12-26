@@ -16,12 +16,12 @@
 This repository contains the complete, reproducible bioinformatics workflow for a shotgun metagenomic study of hospital wastewater from three hospitals in Addis Ababa, Ethiopia:
 
 - **TASH** — Tikur Anbessa Specialized Hospital
-- **Menelik II Hospital** — Menelik II Specialized Hospital
-- **TBGH** — Torhayloch General Hospital 
+- **Menelik II Hospital** - Menelik II Comprehensive Specialized Hospital
+- **TBGH** — Tirunesh Beijing General Hospital
 
 **Samples:** 71 metagenomes deposited to SRA under BioProject PRJNA1516873 and analyzed here, paired-end Illumina NovaSeq (2 × 75 bp).
 
-**Grouping:** Samples were collapsed into **15 biologically relevant co-assembly groups** by hospital × ward:
+**Grouping:** Samples were were pooled into 15 composite metagenomic groups - into **15 biologically relevant co-assembly groups** by hospital × ward:
 
 | Ward | TASH | Menelik II | TBGH |
 |---|---|---|---|
@@ -33,7 +33,7 @@ This repository contains the complete, reproducible bioinformatics workflow for 
 
 **Objectives:**
 
-1. Compare bacterial community composition across hospitals, wards, and collection dates.
+1. Compare bacterial community composition across hospitals and wards.
 2. Determine abundance and diversity of antimicrobial resistance genes (ARGs) and resistance classes.
 3. Identify virulence genes in hospital wastewater metagenomes.
 4. Detect plasmid-associated contigs and characterize plasmid-linked ARGs.
@@ -44,7 +44,9 @@ This repository contains the complete, reproducible bioinformatics workflow for 
 
 ## Pipeline overview
 
-Two complementary tracks are run on the same preprocessed reads:
+Two complementary tracks are run on the same preprocessed reads.
+
+> **Status:** scripts **01-06** are included here. Downstream steps **07-12** (AMRFinderPlus, Kraken2 host assignment, integration, visualization, AMR++) are described in `docs/methods.md` and will be added in a follow-up release.
 
 ### A. Assembly-based track (contig-level AMR + host assignment)
 
@@ -72,27 +74,36 @@ Two complementary tracks are run on the same preprocessed reads:
 
 ## Repository layout
 
-```text
+```
 hospital-wastewater-amr-metagenomics/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── docs/
-│   ├── methods.md              # Full methods (this repo's METHODS.txt)
-│   ├── database_versions.md    # Pinned DB versions + download notes
-│   ├── sample_sheet_format.md  # Samplesheet column spec
-│   └── outputs.md              # Expected outputs per stage
-├── config/
-│   ├── config.example.yaml
-│   ├── samplesheet.example.tsv
-│   └── groups.example.tsv
-├── envs/                       # Conda environment YAMLs
-├── scripts/                    # Numbered pipeline scripts (01–12)
-├── workflows/                  # Top-level orchestrators
-├── nextflow/amrplusplus/       # AMR++ Nextflow config
-├── examples/                   # Small non-sensitive test inputs
-└── logs/                       # Runtime logs (gitignored, .gitkeep)
+|-- README.md
+|-- LICENSE
+|-- .gitignore
+|-- docs/
+|   |-- methods.md                    # Full methods text
+|   |-- database_versions.md          # Pinned tool + DB versions
+|   |-- identity_and_provenance.md    # WWxx / SRA / group mapping
+|   `-- sample_manifest.md            # 71-sample manifest table
+|-- config/
+|   `-- sra_mapping.tsv               # sample_id -> SRA ID -> SRR -> BioProject
+|-- envs/                             # Pinned conda environment YAMLs
+|-- scripts/
+|   |-- 01_qc_fastqc_multiqc.sh
+|   |-- 02_fastp_trim.sh
+|   |-- 03_hostile_deplete.sh
+|   |-- 04_group_and_bbnorm.sh
+|   |-- 05_megahit_assemble.sh
+|   |-- 06_quast_assess.sh
+|   `-- utils/
+|       `-- make_samplesheet.sh
+|-- examples/                         # placeholder (.gitkeep)
+|-- logs/                             # runtime logs (.gitkeep)
+|-- nextflow/amrplusplus/             # placeholder for AMR++ config (.gitkeep)
+`-- workflows/                        # placeholder for orchestrators (.gitkeep)
+```
 
+`config/samplesheet.tsv` is **not** committed (machine-specific absolute paths).
+Regenerate it locally with `scripts/utils/make_samplesheet.sh`.
 
 ## Quick start
 
